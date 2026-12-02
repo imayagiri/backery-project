@@ -1,0 +1,869 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Heaven Bakery</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #fffaf7;
+    color: #33251f;
+}
+
+header {
+    background: white;
+    padding: 15px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 2px 12px #0001;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #c75b45;
+    white-space: nowrap;
+}
+
+.search {
+    display: flex;
+    width: 40%;
+    background: #fff2ec;
+    border-radius: 30px;
+    padding: 5px 15px;
+}
+
+.search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    padding: 10px;
+    background: transparent;
+    font-size: 14px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.nav button {
+    border: none;
+    background: transparent;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.cart-btn {
+    color: #c75b45;
+}
+
+.hero {
+    min-height: 390px;
+    padding: 55px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: linear-gradient(120deg,#ffe5d8,#fff2e8);
+}
+
+.hero-content {
+    max-width: 500px;
+}
+
+.hero h1 {
+    font-size: clamp(35px,5vw,55px);
+    line-height: 1.15;
+    color: #713c2d;
+}
+
+.hero p {
+    margin: 18px 0;
+    font-size: 17px;
+    color: #765e54;
+}
+
+.hero button {
+    background: #c75b45;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.hero img {
+    width: 40%;
+    max-width: 420px;
+    height: 270px;
+    object-fit: cover;
+    border-radius: 25px;
+}
+
+.section {
+    padding: 45px 6%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    color: #713c2d;
+}
+
+.section-title p {
+    color: #947c70;
+    margin-top: 7px;
+}
+
+.categories {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.category {
+    padding: 10px 22px;
+    border: 1px solid #e9c5b7;
+    background: white;
+    color: #8e5140;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.category.active,
+.category:hover {
+    background: #c75b45;
+    color: white;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 22px;
+}
+
+.product {
+    background: white;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #0000000c;
+    transition: .25s;
+    position: relative;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px #0002;
+}
+
+.product img {
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 15px;
+}
+
+.product-info h3 {
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+.rating {
+    color: #e99a25;
+    font-size: 13px;
+}
+
+.price {
+    margin: 10px 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: #bd5540;
+}
+
+.old-price {
+    color: #999;
+    text-decoration: line-through;
+    font-size: 13px;
+    margin-left: 5px;
+    font-weight: normal;
+}
+
+.add-btn {
+    background: #c75b45;
+    color: white;
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.add-btn:hover {
+    background: #9e402e;
+}
+
+.heart {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 35px;
+    height: 35px;
+    background: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.heart.active {
+    color: red;
+}
+
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: -420px;
+    width: 380px;
+    max-width: 100%;
+    height: 100vh;
+    background: white;
+    z-index: 30;
+    box-shadow: -5px 0 25px #0002;
+    padding: 22px;
+    transition: .3s;
+    overflow-y: auto;
+}
+
+.cart-panel.open {
+    right: 0;
+}
+
+.cart-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.close {
+    border: none;
+    background: #fff0eb;
+    padding: 7px 12px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.cart-item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding: 12px 0;
+}
+
+.cart-item img {
+    width: 65px;
+    height: 65px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.cart-details {
+    flex: 1;
+}
+
+.cart-details h4 {
+    font-size: 14px;
+}
+
+.cart-details p {
+    color: #c75b45;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.qty {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 7px;
+}
+
+.qty button {
+    border: none;
+    background: #fff0eb;
+    padding: 4px 9px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.cart-total {
+    border-top: 2px solid #eee;
+    margin-top: 25px;
+    padding-top: 20px;
+}
+
+.cart-total h3 {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.checkout {
+    background: #21885e;
+    color: white;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0006;
+    z-index: 20;
+}
+
+.overlay.show {
+    display: block;
+}
+
+.features {
+    background: #fff0e9;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    padding: 35px 6%;
+    text-align: center;
+}
+
+.feature h3 {
+    color: #a34b39;
+    margin-bottom: 7px;
+}
+
+footer {
+    background: #4b3028;
+    color: white;
+    padding: 35px 6%;
+    text-align: center;
+}
+
+footer p {
+    margin-top: 10px;
+    color: #e9d4ca;
+}
+
+.empty {
+    color: #999;
+    text-align: center;
+    padding: 30px 0;
+}
+
+@media(max-width:900px) {
+    .products {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .hero img {
+        width: 45%;
+    }
+}
+
+@media(max-width:600px) {
+    header {
+        flex-wrap: wrap;
+        padding: 14px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .search {
+        order: 3;
+        width: 100%;
+    }
+
+    .nav {
+        gap: 12px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    .hero img {
+        width: 100%;
+        height: 210px;
+    }
+
+    .section {
+        padding: 35px 15px;
+    }
+
+    .products {
+        gap: 12px;
+    }
+
+    .product img {
+        height: 140px;
+    }
+
+    .product-info {
+        padding: 10px;
+    }
+
+    .product-info h3 {
+        font-size: 15px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🍰 Sweet Heaven</div>
+
+    <div class="search">
+        🔍
+        <input type="text" id="search"
+        placeholder="Search cakes, pastries, cookies..."
+        oninput="renderProducts()">
+    </div>
+
+    <div class="nav">
+        <button onclick="showWishlist()">❤️ Wishlist</button>
+        <button class="cart-btn" onclick="openCart()">
+            🛒 Cart (<span id="cartCount">0</span>)
+        </button>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Freshly Baked Happiness!</h1>
+        <p>
+            Delicious cakes, pastries and sweet treats
+            made with love. Order your favourites today!
+        </p>
+        <button onclick="scrollToProducts()">
+            Shop Now →
+        </button>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=900"
+    alt="Delicious chocolate cake">
+</section>
+
+<section class="section" id="shop">
+
+    <div class="section-title">
+        <h2>Our Delicious Bakery</h2>
+        <p>Choose your favourite sweet treats ❤️</p>
+    </div>
+
+    <div class="categories">
+        <button class="category active"
+        onclick="setCategory('All',this)">All</button>
+
+        <button class="category"
+        onclick="setCategory('Cake',this)">🎂 Cakes</button>
+
+        <button class="category"
+        onclick="setCategory('Pastry',this)">🧁 Pastries</button>
+
+        <button class="category"
+        onclick="setCategory('Cupcake',this)">🧁 Cupcakes</button>
+
+        <button class="category"
+        onclick="setCategory('Cookie',this)">🍪 Cookies</button>
+
+        <button class="category"
+        onclick="setCategory('Bread',this)">🍞 Bread</button>
+    </div>
+
+    <div class="products" id="products"></div>
+
+</section>
+
+<section class="features">
+    <div class="feature">
+        <h3>🚚 Fresh Delivery</h3>
+        <p>Fresh bakery items delivered to your door.</p>
+    </div>
+
+    <div class="feature">
+        <h3>🍰 Freshly Baked</h3>
+        <p>Made fresh with quality ingredients.</p>
+    </div>
+
+    <div class="feature">
+        <h3>💳 Easy Shopping</h3>
+        <p>Simple and convenient ordering experience.</p>
+    </div>
+</section>
+
+<footer>
+    <h2>🍰 Sweet Heaven Bakery</h2>
+    <p>Making Every Celebration Sweeter!</p>
+    <p>© 2026 Sweet Heaven Bakery. All Rights Reserved.</p>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<div class="cart-panel" id="cartPanel">
+    <div class="cart-head">
+        <h2>🛒 Your Cart</h2>
+        <button class="close" onclick="closeCart()">✕</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-total">
+        <h3>
+            Total:
+            <span id="total">₹0</span>
+        </h3>
+
+        <button class="checkout" onclick="checkout()">
+            Proceed to Checkout →
+        </button>
+    </div>
+</div>
+
+<script>
+
+const products = [
+    {
+        id:1,
+        name:"Chocolate Cake",
+        category:"Cake",
+        price:599,
+        old:799,
+        rating:4.8,
+        image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500"
+    },
+    {
+        id:2,
+        name:"Strawberry Cake",
+        category:"Cake",
+        price:699,
+        old:899,
+        rating:4.7,
+        image:"https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500"
+    },
+    {
+        id:3,
+        name:"Chocolate Pastry",
+        category:"Pastry",
+        price:99,
+        old:129,
+        rating:4.5,
+        image:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500"
+    },
+    {
+        id:4,
+        name:"Vanilla Cupcake",
+        category:"Cupcake",
+        price:149,
+        old:199,
+        rating:4.6,
+        image:"https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=500"
+    },
+    {
+        id:5,
+        name:"Fresh Cookies",
+        category:"Cookie",
+        price:199,
+        old:249,
+        rating:4.4,
+        image:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=500"
+    },
+    {
+        id:6,
+        name:"Cream Cake",
+        category:"Cake",
+        price:549,
+        old:699,
+        rating:4.8,
+        image:"https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=500"
+    },
+    {
+        id:7,
+        name:"Fresh Bread",
+        category:"Bread",
+        price:79,
+        old:99,
+        rating:4.3,
+        image:"https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500"
+    },
+    {
+        id:8,
+        name:"Blueberry Cupcake",
+        category:"Cupcake",
+        price:169,
+        old:219,
+        rating:4.7,
+        image:"https://images.unsplash.com/photo-1603532648955-039310d9ed75?w=500"
+    }
+];
+
+let cart = [];
+let wishlist = [];
+let currentCategory = "All";
+let wishlistOnly = false;
+
+function renderProducts() {
+
+    const search = document.getElementById("search")
+        .value.toLowerCase();
+
+    const container = document.getElementById("products");
+
+    const filtered = products.filter(p => {
+        const matchesSearch = p.name.toLowerCase()
+            .includes(search);
+
+        const matchesCategory =
+            currentCategory === "All" ||
+            p.category === currentCategory;
+
+        const matchesWishlist =
+            !wishlistOnly || wishlist.includes(p.id);
+
+        return matchesSearch &&
+            matchesCategory && matchesWishlist;
+    });
+
+    if (!filtered.length) {
+        container.innerHTML =
+            '<p class="empty">No products found!</p>';
+        return;
+    }
+
+    container.innerHTML = filtered.map(p => `
+        <div class="product">
+            <button class="heart ${wishlist.includes(p.id) ? 'active' : ''}"
+            onclick="toggleWishlist(${p.id})">
+                ${wishlist.includes(p.id) ? '♥' : '♡'}
+            </button>
+
+            <img src="${p.image}" alt="${p.name}"
+            onerror="this.src='https://placehold.co/400x300?text=Bakery'">
+
+            <div class="product-info">
+                <h3>${p.name}</h3>
+                <div class="rating">⭐ ${p.rating} / 5</div>
+
+                <div class="price">
+                    ₹${p.price}
+                    <span class="old-price">₹${p.old}</span>
+                </div>
+
+                <button class="add-btn"
+                onclick="addToCart(${p.id})">
+                    🛒 Add to Cart
+                </button>
+            </div>
+        </div>
+    `).join("");
+}
+
+function setCategory(category, button) {
+
+    currentCategory = category;
+    wishlistOnly = false;
+
+    document.querySelectorAll(".category")
+        .forEach(b => b.classList.remove("active"));
+
+    button.classList.add("active");
+
+    renderProducts();
+}
+
+function toggleWishlist(id) {
+
+    if (wishlist.includes(id)) {
+        wishlist = wishlist.filter(x => x !== id);
+    } else {
+        wishlist.push(id);
+    }
+
+    renderProducts();
+}
+
+function showWishlist() {
+
+    wishlistOnly = true;
+    currentCategory = "All";
+
+    document.querySelectorAll(".category")
+        .forEach(b => b.classList.remove("active"));
+
+    renderProducts();
+
+    document.getElementById("shop").scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+function addToCart(id) {
+
+    const item = cart.find(p => p.id === id);
+
+    if (item) {
+        item.qty++;
+    } else {
+        cart.push({
+            ...products.find(p => p.id === id),
+            qty:1
+        });
+    }
+
+    updateCart();
+    openCart();
+}
+
+function changeQty(id, change) {
+
+    const item = cart.find(p => p.id === id);
+
+    if (!item) return;
+
+    item.qty += change;
+
+    if (item.qty <= 0) {
+        cart = cart.filter(p => p.id !== id);
+    }
+
+    updateCart();
+}
+
+function updateCart() {
+
+    const container = document.getElementById("cartItems");
+
+    document.getElementById("cartCount").textContent =
+        cart.reduce((sum,p) => sum + p.qty,0);
+
+    if (cart.length === 0) {
+        container.innerHTML =
+            '<p class="empty">Your cart is empty 🛒</p>';
+    } else {
+
+        container.innerHTML = cart.map(p => `
+            <div class="cart-item">
+                <img src="${p.image}" alt="${p.name}">
+
+                <div class="cart-details">
+                    <h4>${p.name}</h4>
+                    <p>₹${p.price * p.qty}</p>
+
+                    <div class="qty">
+                        <button onclick="changeQty(${p.id},-1)">−</button>
+                        <span>${p.qty}</span>
+                        <button onclick="changeQty(${p.id},1)">+</button>
+                    </div>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    const total = cart.reduce(
+        (sum,p) => sum + p.price * p.qty,0
+    );
+
+    document.getElementById("total").textContent =
+        "₹" + total;
+}
+
+function openCart() {
+    document.getElementById("cartPanel")
+        .classList.add("open");
+
+    document.getElementById("overlay")
+        .classList.add("show");
+}
+
+function closeCart() {
+    document.getElementById("cartPanel")
+        .classList.remove("open");
+
+    document.getElementById("overlay")
+        .classList.remove("show");
+}
+
+function checkout() {
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    const total = cart.reduce(
+        (sum,p) => sum + p.price * p.qty,0
+    );
+
+    alert(
+        "Order Summary\n\n" +
+        "Total Items: " +
+        cart.reduce((sum,p) => sum + p.qty,0) +
+        "\nTotal Amount: ₹" + total +
+        "\n\nDemo checkout completed!"
+    );
+}
+
+function scrollToProducts() {
+    document.getElementById("shop").scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+renderProducts();
+updateCart();
+
+</script>
+
+</body>
+</html>
